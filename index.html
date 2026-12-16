@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>brichistudio - milano</title>
 
   <!-- Essential SEO & Indexing Meta Tags -->
-  <meta name="description" content="brichistudio — Via Caroli 6, 20128 Milano. Contact: info.brichistudio@gmail.com." />
-  <meta name="keywords" content="brichistudio, milano, design studio, architecture, Via Caroli 6, 20128 Milano" />
+  <meta name="description" content="brichistudio — Studio di Architettura. Milano / Valsesia — Via Luigi Caroli 6, Milano — Corso Rolandi 8, Quarona. Contatto: info.brichistudio@gmail.com." />
+  <meta name="keywords" content="brichistudio, milano, valsesia, quarona, studio di architettura, Via Luigi Caroli 6, Corso Rolandi 8" />
   <meta name="author" content="brichistudio" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#ffffff" />
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.brichistudio.com/" />
   <meta property="og:title" content="brichistudio - milano" />
-  <meta property="og:description" content="brichistudio — Via Caroli 6, 20128 Milano." />
+  <meta property="og:description" content="brichistudio — Milano / Valsesia. Via Luigi Caroli 6, Milano — Corso Rolandi 8, Quarona." />
   <meta property="og:image" content="https://www.brichistudio.com/og-image.png" />
   <meta property="og:image:secure_url" content="https://www.brichistudio.com/og-image.png" />
   <meta property="og:image:type" content="image/png" />
@@ -30,7 +30,7 @@
   <!-- Twitter Card Metadata -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="brichistudio - milano" />
-  <meta name="twitter:description" content="brichistudio — Via Caroli 6, 20128 Milano." />
+  <meta name="twitter:description" content="brichistudio — Milano / Valsesia. Via Luigi Caroli 6, Milano — Corso Rolandi 8, Quarona." />
   <meta name="twitter:image" content="https://www.brichistudio.com/og-image.png" />
   <meta name="twitter:image:alt" content="brichistudio - milano" />
 
@@ -42,16 +42,24 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "ArchitecturalFirm",
     "name": "brichistudio",
+    "url": "https://www.brichistudio.com",
     "email": "info.brichistudio@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Via Caroli 6",
-      "postalCode": "20128",
-      "addressLocality": "Milano",
-      "addressCountry": "IT"
-    },
+    "address": [
+      {
+        "@type": "PostalAddress",
+        "streetAddress": "Via Luigi Caroli 6",
+        "addressLocality": "Milano",
+        "addressCountry": "IT"
+      },
+      {
+        "@type": "PostalAddress",
+        "streetAddress": "Corso Rolandi 8",
+        "addressLocality": "Quarona",
+        "addressCountry": "IT"
+      }
+    ],
     "sameAs": [
       "https://www.instagram.com/brichistudio/"
     ]
@@ -61,73 +69,39 @@
   <!-- Embedded JetBrains Mono from Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@200;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@200;400;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
-    /* Base typography & minimal reset */
+    /* Base typography & solid white background */
     html, body {
       margin: 0;
       padding: 0;
       background-color: #ffffff;
       color: #000000;
       font-family: 'JetBrains Mono', monospace;
-      font-weight: 200;
+      font-weight: 400;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
-    }
-
-    /* Subtle abstract architectural light & shadow background layer */
-    .bg-architectural {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background-color: #ffffff;
-    }
-
-    .bg-architectural svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      opacity: 0.9;
-      filter: blur(18px);
-      transform: scale(1.06);
     }
 
     /* Prevent individual items from ever wrapping onto a new line */
     .nav-item {
       white-space: nowrap;
       flex-shrink: 0;
-      font-weight: 200;
+      font-weight: 400;
     }
 
-    /* Responsive fluid typography that shrinks gracefully when viewport space is tight */
+    /* Smaller fluid typography across all viewports */
     .brand-text {
-      font-size: clamp(14px, 1.45vw, 19px);
+      font-size: clamp(13px, 1.3vw, 15px);
     }
 
     .body-text {
-      font-size: clamp(11px, 1.15vw, 15px);
-    }
-
-    @media (max-width: 767px) {
-      .brand-text {
-        font-size: clamp(16px, 5.2vw, 21px);
-      }
-
-      .body-text {
-        font-size: clamp(12px, 3.8vw, 16px);
-      }
-    }
-
-    /* Individual character span styling for smooth FLIP animation */
-    .char {
-      display: inline-block;
+      font-size: clamp(10px, 0.95vw, 12px);
     }
 
     /* Clean brand link styling (refreshes page without underline, smooth hover color shift) */
@@ -139,7 +113,8 @@
       transition: color 0.25s ease;
     }
 
-    .brand-link:hover {
+    .brand-link:hover,
+    .brand-link:focus-visible {
       color: #777777;
     }
 
@@ -151,233 +126,65 @@
       transition: color 0.25s ease;
     }
 
-    .studio-link:hover {
+    .studio-link:hover,
+    .studio-link:focus-visible {
       color: #777777;
+    }
+
+    /* Accessible keyboard focus indicator without altering mouse hover aesthetics */
+    .brand-link:focus-visible,
+    .studio-link:focus-visible {
+      outline: 1px solid #000000;
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .brand-link,
+      .studio-link {
+        transition: none;
+      }
     }
   </style>
 </head>
-<body class="text-black min-h-screen flex flex-col justify-start relative">
+<body class="bg-[#FFFFFF] text-black min-h-[100dvh] flex flex-col justify-between items-center py-10 sm:py-14 px-6 box-border">
 
-  <!-- Subtle Abstract Architectural Light/Shadow Background (non-recognizable geometric planes) -->
-  <div class="bg-architectural" aria-hidden="true">
-    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="planeUpper" x1="0%" y1="0%" x2="85%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="60%" stop-color="#f5f5f5" />
-          <stop offset="100%" stop-color="#e8e8e8" />
-        </linearGradient>
-        <linearGradient id="planeLower" x1="0%" y1="15%" x2="100%" y2="85%">
-          <stop offset="0%" stop-color="#dcdcdc" />
-          <stop offset="50%" stop-color="#e6e6e6" />
-          <stop offset="100%" stop-color="#d4d4d4" />
-        </linearGradient>
-        <linearGradient id="planeForeground" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="65%" stop-color="#f0f0f0" />
-          <stop offset="100%" stop-color="#dedede" />
-        </linearGradient>
-        <linearGradient id="verticalBeam" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#e5e5e5" />
-          <stop offset="48%" stop-color="#ffffff" />
-          <stop offset="100%" stop-color="#d8d8d8" />
-        </linearGradient>
-        <filter id="softGrain" x="0%" y="0%" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-          <feComponentTransfer>
-            <feFuncA type="linear" slope="0.035" />
-          </feComponentTransfer>
-          <feComposite in2="SourceGraphic" operator="in" />
-        </filter>
-      </defs>
+  <!-- Top Section: Locations & Email -->
+  <header class="w-full flex flex-col items-center gap-1 tracking-tight leading-relaxed text-center">
+    <p class="nav-item body-text m-0">Milano / Valsesia</p>
+    <a
+      href="mailto:info.brichistudio@gmail.com"
+      aria-label="Invia email a info.brichistudio@gmail.com"
+      class="nav-item body-text studio-link py-1.5 px-2"
+    >info.brichistudio (at) gmail.com</a>
+  </header>
 
-      <!-- Left sunlit plane (flipped horizontally so white sits under the title) -->
-      <polygon points="0,0 0,900 192,900 736,0" fill="url(#planeUpper)" />
-
-      <!-- Main diagonal shaded wall plane on the right/lower side -->
-      <polygon points="736,0 192,900 1440,900 1440,0" fill="url(#planeLower)" />
-
-      <!-- Subtle horizontal architectural rib extending from the left -->
-      <polygon points="0,375 0,497 696,497 768,375" fill="url(#verticalBeam)" opacity="0.95" />
-      <polygon points="0,458 0,476 712,476 723,458" fill="#cccccc" opacity="0.75" />
-
-      <!-- Soft out-of-focus foreground diagonal plane on the lower-right -->
-      <polygon points="1440,219 776,669 992,900 1440,900" fill="url(#planeForeground)" opacity="0.95" />
-
-      <!-- Delicate photographic micro-grain -->
-      <rect width="1440" height="900" fill="#888888" filter="url(#softGrain)" />
-    </svg>
-  </div>
-
-  <!-- Semantic Heading for SEO & Screen Readers -->
-  <h1 class="sr-only">Studio di Architettura</h1>
-
-  <!-- Main Header / Info Container -->
-  <header class="relative z-10 w-full px-6 sm:px-10 md:px-14 pt-12 md:pt-14 pb-12 box-border">
-    <nav
-      id="studio-nav"
-      aria-label="brichistudio contact and location"
-      class="w-full flex flex-col items-center gap-7 md:flex-row md:justify-between md:items-baseline md:gap-4 tracking-tight leading-normal"
-    >
-      <!-- Item 1: Brand Name Link (refreshes page; "brichi" Bold 700, "studio" ExtraLight 200) -->
+  <!-- Center Section: Logo 'brichistudio' -->
+  <main class="w-full flex flex-col items-center justify-center my-auto py-8">
+    <h1 class="m-0 font-normal leading-none">
       <a
         href="./"
         onclick="window.location.reload(); return false;"
-        aria-label="brichistudio home"
-        class="nav-item brand-text brand-link tracking-normal"
-        data-animate-text
+        aria-label="brichistudio — Studio di Architettura, ricarica la pagina"
+        class="nav-item brand-text brand-link tracking-normal py-2 px-3"
       ><span style="font-weight: 700;">brichi</span><span style="font-weight: 200;">studio</span></a>
+    </h1>
+  </main>
 
-      <!-- Item 2: Email Link -->
-      <a
-        href="mailto:info.brichistudio@gmail.com"
-        class="nav-item body-text studio-link"
-        data-animate-text
-      >info.brichistudio (at) gmail .com</a>
+  <!-- Bottom Section: Addresses & Instagram -->
+  <footer class="w-full flex flex-col items-center gap-1 tracking-tight leading-relaxed text-center">
+    <address class="not-italic flex flex-col items-center gap-1">
+      <span class="nav-item body-text">Via Luigi Caroli 6, Milano</span>
+      <span class="nav-item body-text">Corso Rolandi 8, Quarona</span>
+    </address>
+    <a
+      href="https://www.instagram.com/brichistudio/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Instagram di brichistudio (si apre in una nuova scheda)"
+      class="nav-item body-text studio-link mt-2 py-1.5 px-2"
+    >Instagram</a>
+  </footer>
 
-      <!-- Item 3: Street Address -->
-      <div class="nav-item body-text" data-animate-text>Via Caroli 6</div>
-
-      <!-- Item 4: Postal Code & City -->
-      <div class="nav-item body-text" data-animate-text>20128 Milano</div>
-
-      <!-- Item 5: Instagram Link -->
-      <a
-        href="https://www.instagram.com/brichistudio/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="nav-item body-text studio-link"
-        data-animate-text
-      >Instagram</a>
-    </nav>
-  </header>
-
-  <script>
-    /**
-     * Splits text nodes inside elements marked with [data-animate-text] into
-     * individual character spans so each letter can be independently tracked
-     * and animated using the FLIP (First, Last, Invert, Play) technique.
-     */
-    (function () {
-      const BREAKPOINT = 768; // Matches Tailwind's `md:` breakpoint
-      const nav = document.getElementById('studio-nav');
-      const items = nav.querySelectorAll('[data-animate-text]');
-      const chars = [];
-
-      // Wrap every character in an inline-block span while preserving spaces and weights
-      function splitTextNodes(element) {
-        const childNodes = Array.from(element.childNodes);
-        childNodes.forEach((node) => {
-          if (node.nodeType === Node.TEXT_NODE) {
-            const text = node.textContent;
-            const frag = document.createDocumentFragment();
-            for (let i = 0; i < text.length; i++) {
-              const ch = text[i];
-              const span = document.createElement('span');
-              span.className = 'char';
-              // Preserve regular spaces so line-wrapping/kerning stays identical
-              span.textContent = ch === ' ' ? '\u00A0' : ch;
-              frag.appendChild(span);
-              chars.push(span);
-            }
-            element.replaceChild(frag, node);
-          } else if (node.nodeType === Node.ELEMENT_NODE) {
-            splitTextNodes(node);
-          }
-        });
-      }
-
-      items.forEach((item) => splitTextNodes(item));
-
-      let isMobileLayout = window.innerWidth < BREAKPOINT;
-      let previousRects = new Map();
-      let animationCleanupTimer = null;
-
-      // Capture current bounding box of every character
-      function capturePositions() {
-        const map = new Map();
-        chars.forEach((char) => {
-          map.set(char, char.getBoundingClientRect());
-        });
-        return map;
-      }
-
-      // Initialize positions after fonts finish loading
-      document.fonts.ready.then(() => {
-        previousRects = capturePositions();
-      });
-
-      /**
-       * Runs a subtle staggered FLIP animation when the viewport crosses
-       * between the single-row desktop layout and the vertical mobile column.
-       */
-      function animateLayoutTransition(firstRects) {
-        if (animationCleanupTimer) {
-          clearTimeout(animationCleanupTimer);
-        }
-
-        // Reset any running transforms to measure accurate final positions
-        chars.forEach((char) => {
-          char.style.transition = 'none';
-          char.style.transform = '';
-        });
-
-        // Force reflow
-        void nav.offsetWidth;
-
-        const lastRects = capturePositions();
-
-        // Invert: move each letter back to its previous position
-        chars.forEach((char) => {
-          const first = firstRects.get(char);
-          const last = lastRects.get(char);
-          if (!first || !last) return;
-
-          const dx = first.left - last.left;
-          const dy = first.top - last.top;
-
-          if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
-            char.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-          }
-        });
-
-        // Force reflow before starting Play phase
-        void nav.offsetWidth;
-
-        // Play: smoothly glide each letter into its recomposed position with a subtle stagger
-        chars.forEach((char, index) => {
-          // Subtle wave stagger across characters (capped so animation remains crisp)
-          const staggerDelay = Math.min(index * 6, 220);
-          char.style.transition = `transform 620ms cubic-bezier(0.22, 1, 0.36, 1) ${staggerDelay}ms`;
-          char.style.transform = 'translate3d(0, 0, 0)';
-        });
-
-        // Clean up inline styles after completion so normal resize works cleanly
-        animationCleanupTimer = setTimeout(() => {
-          chars.forEach((char) => {
-            char.style.transition = '';
-            char.style.transform = '';
-          });
-          previousRects = capturePositions();
-        }, 900);
-      }
-
-      // Listen for window resizing and detect breakpoint crossing
-      window.addEventListener('resize', () => {
-        const nowMobile = window.innerWidth < BREAKPOINT;
-
-        if (nowMobile !== isMobileLayout) {
-          // Breakpoint crossed: trigger the letter recomposition animation
-          const snapshotBeforeFlip = previousRects;
-          isMobileLayout = nowMobile;
-          animateLayoutTransition(snapshotBeforeFlip);
-        } else {
-          // Same layout mode: keep tracking latest positions continuously
-          previousRects = capturePositions();
-        }
-      });
-    })();
-  </script>
 </body>
 </html>
