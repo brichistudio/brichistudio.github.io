@@ -1,2 +1,2 @@
-# brichistudio.github.io
-brichistudio
+# brichistudio.com
+repository for brichistudio.com
